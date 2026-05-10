@@ -1,0 +1,38 @@
+#!/bin/sh
+# Maven wrapper script
+
+# Resolve project base directory
+BASEDIR="$(dirname "$0")"
+MAVEN_PROJECTBASEDIR="${MAVEN_PROJECTBASEDIR:-$(cd "$BASEDIR" && pwd)}"
+
+# Add default JVM options
+DEFAULT_JVM_OPTS='"-Xmx64m" "-Xms64m"'
+
+# Build the classpath
+CLASSPATH="$MAVEN_PROJECTBASEDIR/.mvn/wrapper/maven-wrapper.jar"
+
+# Determine the Java command to use
+if [ -n "$JAVA_HOME" ] ; then
+    JAVACMD="$JAVA_HOME/bin/java"
+else
+    JAVACMD="java"
+fi
+
+# Download maven-wrapper.jar if not present
+WRAPPER_JAR="$MAVEN_PROJECTBASEDIR/.mvn/wrapper/maven-wrapper.jar"
+WRAPPER_PROPERTIES="$MAVEN_PROJECTBASEDIR/.mvn/wrapper/maven-wrapper.properties"
+
+if [ ! -f "$WRAPPER_JAR" ]; then
+    echo "Downloading Maven Wrapper..."
+    if command -v curl > /dev/null 2>&; then
+        curl -fsSL -o "$WRAPPER_JAR" "$(grep wrapperUrl "$WRAPPER_PROPERTIES" | cut -d= -f2)"
+    elif command -v wget > /dev/null 2>&; then
+        wget -q -O "$WRAPPER_JAR" "$(grep wrapperUrl "$WRAPPER_PROPERTIES" | cut -d= -f2)"
+    else
+        echo "curl or wget not found. Please install curl or wget."
+        exit 1
+    fi
+fi
+
+# Execute Maven
+exec "$JAVACMD" $DEFAULT_JVM_OPTS -classpath "$WRAPPER_JAR" org.apache.maven.wrapper.MavenWrapperMain "$@"

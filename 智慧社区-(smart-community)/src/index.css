@@ -1,0 +1,21 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Noto Sans SC", ui-sans-serif, system-ui, sans-serif;
+  --font-headline: "Manrope", "Noto Sans SC", sans-serif;
+  
+  --color-brand-primary: #11171e;
+  --color-brand-secondary: #48626e;
+  --color-brand-surface: #f8f9fb;
+  --color-brand-muted: #eceef0;
+  
+  --radius-xl: 1.5rem;
+  --radius-2xl: 2rem;
+}
+
+@layer base {
+  body {
+    @apply bg-brand-surface text-brand-primary font-sans antialiased;
+  }
+}
